@@ -1256,6 +1256,7 @@ export interface components {
       orderItems: components['schemas']['KdsQueueOrderItemResponse'][];
       /** Format: int32 */
       tableNumber: null | number;
+      isAuthorized: boolean;
     };
     /** @description Which bar this tablet is, by the name it goes by now. */
     KdsStationResponse: {

@@ -30,7 +30,8 @@ public sealed record KdsQueueOrder(
     DateTimeOffset? LastModifiedAt,
     bool IsForTable,
     IReadOnlyList<KdsQueueOrderItem> OrderItems,
-    int? TableNumber = null);
+    int? TableNumber = null,
+    bool IsAuthorized = false);
 
 /// <summary>
 /// The bar's queue: every order still on its way to this bar, oldest paid

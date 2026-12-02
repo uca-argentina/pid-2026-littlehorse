@@ -9,6 +9,7 @@ internal static class KdsHandlers
         .AddScoped<StartPreparingHandler>()
         .AddScoped<ReturnToQueueHandler>()
         .AddScoped<MarkReadyHandler>()
+        .AddScoped<AuthorizeHandler>()
         .AddScoped<ReturnToPreparationHandler>()
         .AddScoped<DeliverHandler>()
         .AddScoped<UndoDeliveryHandler>()

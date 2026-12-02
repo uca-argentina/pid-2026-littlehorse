@@ -59,6 +59,7 @@ internal sealed class OrderConfiguration : IEntityTypeConfiguration<Order>
         builder.Property(order => order.Method);
         // For the metrics of US-47; null on every order from before US-36.
         builder.Property(order => order.PreparationStartedAt);
+        builder.Property(order => order.IsAuthorized).IsRequired();
         builder.Property(order => order.ReadyAt);
         builder.Property(order => order.DeliveredAt);
 

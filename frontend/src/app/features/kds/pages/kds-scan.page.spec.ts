@@ -5,14 +5,14 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { fireEvent, render, screen, within } from '@testing-library/angular';
-import { KdsBoardChannel } from '../../../core/kds/kds-board-channel';
 import type { KdsLinkState } from '../../../core/kds/kds-board-channel';
+import { KdsBoardChannel } from '../../../core/kds/kds-board-channel';
 import { OPEN_CAMERA, QrCamera } from '../../../shared/qr-camera/qr-camera';
-import { SCAN_URL, deliverUrl, markReadyUrl, undoDeliveryUrl } from '../kds-orders.service';
 import type { ScannedOrder } from '../kds-orders.service';
-import { KDS_QUEUE_URL } from '../kds-queue';
+import { SCAN_URL, deliverUrl, markReadyUrl, undoDeliveryUrl } from '../kds-orders.service';
 import type { KdsQueueOrder } from '../kds-queue';
-import { CAMERA_IDLE_MS, SCAN_FLASH_MS, KdsScanPage } from './kds-scan.page';
+import { KDS_QUEUE_URL } from '../kds-queue';
+import { CAMERA_IDLE_MS, KdsScanPage, SCAN_FLASH_MS } from './kds-scan.page';
 
 const token = '9f3c2ba7d81e4c06a1b2c3d4e5f60718';
 
@@ -39,6 +39,7 @@ function anOrder(overrides: Partial<KdsQueueOrder> = {}): KdsQueueOrder {
     lastModifiedAt: null,
     isForTable: false,
     tableNumber: null,
+    isAuthorized: false,
     orderItems: [
       { productName: 'Gin Tonic', quantity: 2, note: null, components: [], isReward: false },
     ],

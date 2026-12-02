@@ -1,0 +1,3 @@
+No llegue a hacer que el usuario tuviera que ingresar nombre de la otra persona y DNI porque se me hacia eterno
+y no llegaba con el tiempo, me preocupe por conectar toda la app y que hubiera un boton que funcionara aunque no cumpla el 100%
+el punto 1, pero cumple parte del 2 y del 3.

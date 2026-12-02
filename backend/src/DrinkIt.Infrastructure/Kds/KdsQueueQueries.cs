@@ -36,6 +36,7 @@ internal sealed class KdsQueueQueries(DrinkItDbContext context, ICurrentStaffUse
                 order.LastModifiedAt,
                 order.Method,
                 order.TableNumber,
+                order.IsAuthorized,
                 OrderItems = order.Items
                     .Select(item => new KdsQueueOrderItem(
                         item.ProductName,
@@ -56,7 +57,9 @@ internal sealed class KdsQueueQueries(DrinkItDbContext context, ICurrentStaffUse
                 order.LastModifiedAt,
                 order.Method!.Value.IsForTable(),
                 order.OrderItems,
-                order.TableNumber))
+                order.TableNumber,
+                //order.AuthorizedName
+                order.IsAuthorized))
             .ToList();
     }
 

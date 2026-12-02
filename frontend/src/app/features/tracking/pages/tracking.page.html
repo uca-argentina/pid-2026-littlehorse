@@ -189,8 +189,18 @@
       @if (stampCard(); as card) {
         <drinkit-stamp-progress class="card" [card]="card" />
       }
-
       <a class="ghost" [routerLink]="menuLink()">Pedir algo más</a>
     }
+    <!--@if (store.status() === 'paid') {
+                          <button
+                            type="button"
+                            class="act"
+                            [attr.aria-label]="'Autorizar ' + order.code"
+                            [disabled]="isBusy(order)"
+                            (click)="authorize(order)"
+                          >
+                            Autorizar
+                          </button>
+                        }-->
   </main>
 </div>

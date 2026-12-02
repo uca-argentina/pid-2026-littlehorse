@@ -1,9 +1,9 @@
 import { DestroyRef, Injectable, InjectionToken, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { Observable } from 'rxjs';
-import { KdsOrdersService } from './kds-orders.service';
-import { ProblemTypes } from '../../core/api/problem-types';
 import { problemTypeOf } from '../../core/api/problem-type-of';
+import { ProblemTypes } from '../../core/api/problem-types';
+import { KdsOrdersService } from './kds-orders.service';
 
 /** How long "Entregado A-0066 · Deshacer" stays on screen after a delivery (US-18). */
 export const UNDO_OFFER_MS = new InjectionToken<number>('UNDO_OFFER_MS', {
@@ -16,7 +16,8 @@ export const UNDO_OFFER_MS = new InjectionToken<number>('UNDO_OFFER_MS', {
  * screen says it, in Spanish, like every other text the bar reads.
  */
 export interface ActionFailure {
-  readonly action: 'take' | 'return' | 'ready' | 'backToPreparation' | 'deliver' | 'undo';
+  readonly action:
+    'take' | 'authorize' | 'return' | 'ready' | 'backToPreparation' | 'deliver' | 'undo';
   readonly code: string;
   /**
    * Another tablet moved it in the same instant and its move stands: trying
@@ -80,6 +81,10 @@ export class KdsOrderActions {
 
   returnToQueue(code: string): void {
     this.act(code, this.kdsOrders.returnToQueue(code), 'return');
+  }
+
+  authorize(code: string): void {
+    this.act(code, this.kdsOrders.authorize(code), 'authorize');
   }
 
   /** "Listo" (US-18). */

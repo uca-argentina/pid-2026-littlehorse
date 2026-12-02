@@ -916,6 +916,7 @@ public class OrderTests
             Order digital = Order.Place(AVenue, ANight, "María Quadro", OrderCode.Parse("K-4822"), [AGinTonic()]);
             digital.Pay(At, PaymentMethod.Digital);
             digital.Enqueue(MainBar);
+            digital.Authorize();
             digital.StartPreparing(DateTimeOffset.UtcNow);
             digital.ReturnToQueue();
             digital.StartPreparing(DateTimeOffset.UtcNow);
@@ -963,7 +964,7 @@ public class OrderTests
             string[] onTheBoard =
             [
                 nameof(OrderQueued), nameof(OrderPreparationStarted), nameof(OrderRequeued), nameof(OrderReady),
-                nameof(OrderReturnedToPreparation), nameof(OrderDelivered), nameof(OrderDeliveryUndone),
+                nameof(OrderReturnedToPreparation), nameof(OrderDelivered), nameof(OrderDeliveryUndone), nameof(OrderAuthorized),
             ];
 
             List<(Order Order, IDomainEvent Raised)> moves = EveryMove();

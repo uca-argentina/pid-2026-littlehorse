@@ -1,4 +1,3 @@
-import type { KdsQueueOrder } from './kds-queue';
 import {
   READY_SHOWN,
   byTimeInColumn,
@@ -6,6 +5,7 @@ import {
   minutesInColumn,
   readyShelf,
 } from './kds-board-view';
+import type { KdsQueueOrder } from './kds-queue';
 
 function anOrder(overrides: Partial<KdsQueueOrder> = {}): KdsQueueOrder {
   return {
@@ -16,6 +16,7 @@ function anOrder(overrides: Partial<KdsQueueOrder> = {}): KdsQueueOrder {
     lastModifiedAt: null,
     isForTable: false,
     tableNumber: null,
+    isAuthorized: false,
     orderItems: [
       { productName: 'Gin Tonic', quantity: 1, note: null, components: [], isReward: false },
     ],

@@ -147,6 +147,8 @@ public sealed class Order : AuditStamps, IBelongsToVenue
     /// <summary>When it was handed over, or null while nobody has picked it up.</summary>
     public DateTimeOffset? DeliveredAt { get; private set; }
 
+    public bool IsAuthorized { get; private set; }
+
     /// <summary>
     /// The waiter carrying it to its table (US-43), or null while nobody does.
     /// Nobody assigns it: whoever taps first has it.
@@ -450,6 +452,17 @@ public sealed class Order : AuditStamps, IBelongsToVenue
         _domainEvents.Add(new OrderDeliveryUndone(VenueId, KdsId, TrackingToken));
         RaiseWhatTheWaitersSee();
     }
+
+    public void Authorize()
+     {
+        if (IsAuthorized) return;
+
+        EnsureItIs(OrderStatus.Queued);
+        IsAuthorized = true;
+
+        _domainEvents.Add(new OrderAuthorized(VenueId, KdsId, TrackingToken));
+     }
+
 
     /// <summary>A waiter takes the table's order that is ready, so nobody else carries it (US-43).</summary>
     public void TakeToTable(Guid waiterId, string waiterName, DateTimeOffset at)

@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import {
   Component,
@@ -9,7 +10,6 @@ import {
   linkedSignal,
   signal,
 } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { problemTypeOf } from '../../../core/api/problem-type-of';
 import { ProblemTypes } from '../../../core/api/problem-types';
@@ -21,8 +21,8 @@ import type { AgeBand } from '../kds-age';
 import { ageBandFor, ageLabelFor } from '../kds-age';
 import { byTimeInColumn, minutesInColumn, readyShelf } from '../kds-board-view';
 import { KdsOrderActions } from '../kds-order-actions';
-import { KDS_QUEUE_URL, KDS_STATION_URL } from '../kds-queue';
 import type { KdsOrderStatus, KdsQueueOrder, KdsStation } from '../kds-queue';
+import { KDS_QUEUE_URL, KDS_STATION_URL } from '../kds-queue';
 
 /** How often the clock ticks to re-read every card's age, independent of any SignalR message. */
 const AGE_TICK_MS = 15_000;
@@ -449,6 +449,10 @@ export class KdsBoardPage {
 
   protected returnToQueue(order: KdsQueueOrder): void {
     this.actions.returnToQueue(order.code);
+  }
+
+  protected authorize(order: KdsQueueOrder): void {
+    this.actions.authorize(order.code);
   }
 
   /** US-18, criterion 1: "Listo" on a card in preparation. */

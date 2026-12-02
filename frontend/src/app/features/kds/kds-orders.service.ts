@@ -23,6 +23,10 @@ export function returnToQueueUrl(code: string): string {
   return `${KDS_ORDERS_URL}/${encodeURIComponent(code)}/return-to-queue`;
 }
 
+export function authorizeUrl(code: string): string {
+  return `${KDS_ORDERS_URL}/${encodeURIComponent(code)}/authorize`;
+}
+
 export function markReadyUrl(code: string): string {
   return `${KDS_ORDERS_URL}/${encodeURIComponent(code)}/mark-ready`;
 }
@@ -54,6 +58,10 @@ export class KdsOrdersService {
 
   returnToQueue(code: string): Observable<void> {
     return this.http.post<void>(returnToQueueUrl(code), {});
+  }
+
+  authorize(code: string): Observable<void> {
+    return this.http.post<void>(authorizeUrl(code), {});
   }
 
   /** US-18: "Listo". Several chosen together are several calls to this. */

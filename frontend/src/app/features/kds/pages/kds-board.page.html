@@ -145,6 +145,18 @@
                       @if (isChosen(order)) {
                         <span class="picked-tag">Elegido</span>
                       } @else {
+                        @if (!order.isAuthorized) {
+                          <button
+                            type="button"
+                            class="act"
+                            [attr.aria-label]="'Autorizar ' + order.code"
+                            [disabled]="isBusy(order)"
+                            (click)="authorize(order)"
+                          >
+                            Autorizar
+                          </button>
+                        }
+
                         <button
                           type="button"
                           class="act primary"
@@ -161,6 +173,17 @@
                       @if (isChosen(order)) {
                         <span class="picked-tag">Elegido</span>
                       } @else {
+                        @if (!order.isAuthorized) {
+                          <button
+                            type="button"
+                            class="act"
+                            [attr.aria-label]="'Autorizar ' + order.code"
+                            [disabled]="isBusy(order)"
+                            (click)="authorize(order)"
+                          >
+                            Autorizar
+                          </button>
+                        }
                         <button
                           type="button"
                           class="act"
@@ -170,6 +193,17 @@
                         >
                           Devolver a la cola
                         </button>
+                        @if (!order.isAuthorized) {
+                          <button
+                            type="button"
+                            class="act"
+                            [attr.aria-label]="'Autorizar ' + order.code"
+                            [disabled]="isBusy(order)"
+                            (click)="markReady(order)"
+                          >
+                            Entregar a Autorizado
+                          </button>
+                        }
                         <button
                           type="button"
                           class="act primary"
@@ -259,6 +293,9 @@
             @case ('backToPreparation') {
               No pudimos volver a preparación el pedido {{ failure.code }}.
             }
+            @case ('authorize') {
+              No pudimos autorizar el pedido {{ failure.code }}.
+            }
             @case ('deliver') {
               No pudimos entregar el pedido {{ failure.code }}.
             }
@@ -309,6 +346,9 @@
   <span class="onum">{{ order.code }}</span>
   <span class="who">{{ order.customerName }}</span>
   <span class="grow"></span>
+  @if (order.isAuthorized) {
+    <span class="chip authorized">Autorizar</span>
+  }
   <span class="chip" [class.mesa]="order.isForTable">{{ deliveryLabel(order) }}</span>
   <span class="age" [class]="ageBand(order)">{{ ageLabel(order) }}</span>
 </ng-template>

@@ -1,13 +1,13 @@
-import { ProblemTypes } from '../../../core/api/problem-types';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { fireEvent, render, screen, within } from '@testing-library/angular';
+import { ProblemTypes } from '../../../core/api/problem-types';
 import { SessionStorage } from '../../../core/auth/session-storage';
-import { KDS_RETRY_MS, KdsBoardChannel } from '../../../core/kds/kds-board-channel';
 import type { KdsLinkState } from '../../../core/kds/kds-board-channel';
+import { KDS_RETRY_MS, KdsBoardChannel } from '../../../core/kds/kds-board-channel';
 import {
   deliverUrl,
   markReadyUrl,
@@ -16,8 +16,8 @@ import {
   startPreparingUrl,
   undoDeliveryUrl,
 } from '../kds-orders.service';
-import { KDS_QUEUE_URL, KDS_STATION_URL } from '../kds-queue';
 import type { KdsQueueOrder } from '../kds-queue';
+import { KDS_QUEUE_URL, KDS_STATION_URL } from '../kds-queue';
 import { KdsBoardPage } from './kds-board.page';
 
 /** Captures the callback the page hands the channel, instead of opening a real connection. */
@@ -44,6 +44,7 @@ function anOrder(overrides: Partial<KdsQueueOrder> = {}): KdsQueueOrder {
     lastModifiedAt: null,
     isForTable: false,
     tableNumber: null,
+    isAuthorized: false,
     orderItems: [
       { productName: 'Gin Tonic', quantity: 2, note: null, components: [], isReward: false },
     ],

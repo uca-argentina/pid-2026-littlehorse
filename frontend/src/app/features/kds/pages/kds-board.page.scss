@@ -215,6 +215,11 @@
   background: var(--dk-accent);
 }
 
+.chip.authorized {
+  border-color: var(--dk-accent);
+  color: var(--dk-accent);
+}
+
 // US-16. The top of a card among the next ten is a button: tapping it chooses
 // the order, as KdsSeleccion.dc.html draws it. It keeps the row's look.
 .pick {

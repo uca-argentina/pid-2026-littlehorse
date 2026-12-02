@@ -22,7 +22,8 @@ public sealed record KdsQueueOrderResponse(
     DateTimeOffset? LastModifiedAt,
     bool IsForTable,
     IReadOnlyList<KdsQueueOrderItemResponse> OrderItems,
-    int? TableNumber);
+    int? TableNumber,
+    bool IsAuthorized);
 
 /// <summary>What the bar's camera or reader read off the customer's phone.</summary>
 public sealed record ScanRequest(string? Read);
@@ -82,6 +83,16 @@ internal static class KdsEndpoints
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
 
+        orders
+             .MapPost("/authorize", AuthoriizeAsync)
+             .WithName("AuthoriizeOrder")
+             .WithSummary("Hands an order to an other person authorized.")
+             .Produces(StatusCodes.Status204NoContent)
+             // An order no longer where the board thought it was: a broken
+             // transition, answered by the global exception handler.
+             .ProducesProblem(StatusCodes.Status400BadRequest)
+             .ProducesProblem(StatusCodes.Status404NotFound)
+             .ProducesProblem(StatusCodes.Status409Conflict);
         orders
             .MapPost("/return-to-queue", ReturnToQueueAsync)
             .WithName("ReturnOrderToQueue")
@@ -168,6 +179,12 @@ internal static class KdsEndpoints
         CancellationToken cancellationToken) =>
         Answer(await handler.HandleAsync(code, cancellationToken));
 
+    internal static async Task<IResult> AuthorizedAsync(
+         string code,
+         AuthorizeHandler handler,
+         CancellationToken cancellationToken) =>
+         Answer(await handler.HandleAsync(code, cancellationToken));
+
     /// <summary>
     /// "Not ready yet" and "already delivered" are answers, not failures: the
     /// screen still needs whose order it was to say so.
@@ -235,6 +252,7 @@ internal static class KdsEndpoints
                     item.Note,
                     [.. item.Components.Select(part => new KdsQueueOrderItemPartResponse(part.ProductName, part.Quantity))],
                     item.IsReward))],
-                order.TableNumber))]);
+                order.TableNumber,
+                order.IsAuthorized))]);
     }
 }
